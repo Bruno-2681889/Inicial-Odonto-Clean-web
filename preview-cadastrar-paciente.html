@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Odonto Clean - Cadastrar paciente</title>
+    <link rel="stylesheet" href="preview-style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand"><div class="mark">O</div><div>Odonto Clean<br /><small>Dra. Jessica Karoline<br />CRO 00000</small></div></div>
+        <nav class="nav">
+          <a href="preview-inicio.html">Inicio</a>
+          <a href="preview-agenda.html">Agenda</a>
+          <a class="active" href="preview-pacientes.html">Pacientes</a>
+          <a href="preview-comunicacao.html">Comunicacao</a>
+          <a href="preview-documentos.html">Documentos</a>
+          <a href="preview-estoque.html">Estoque</a>
+          <a href="preview-financeiro.html">Gestao financeira</a>
+          <a href="preview-pagamentos.html">Pagamentos</a>
+          <a href="preview-prontuario.html">Prontuario</a>
+          <a href="preview-relatorios.html">Relatorios</a>
+          <a href="preview-configuracoes.html">Configuracoes</a>
+        </nav>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div><h1>Cadastrar paciente</h1></div>
+          <a class="btn" href="preview-pacientes.html">Voltar</a>
+        </header>
+
+        <div class="content">
+          <section class="card panel">
+            <div class="page-title">
+              <h2>Dados do paciente</h2>
+              <span class="status info">Cadastro completo</span>
+            </div>
+
+            <form class="content" style="padding:0;">
+              <h3>Identificacao</h3>
+              <div class="grid">
+                <div class="field"><label>Nome completo *</label><input placeholder="Nome completo do paciente" /></div>
+                <div class="field"><label>CPF *</label><input placeholder="000.000.000-00" /></div>
+                <div class="field"><label>RG</label><input placeholder="Documento de identidade" /></div>
+                <div class="field"><label>Data de nascimento *</label><input type="date" /></div>
+                <div class="field"><label>Sexo</label><select><option>Nao informado</option><option>Feminino</option><option>Masculino</option><option>Outro</option></select></div>
+                <div class="field"><label>Estado civil</label><select><option>Nao informado</option><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viuvo(a)</option></select></div>
+              </div>
+
+              <h3>Contato</h3>
+              <div class="grid">
+                <div class="field"><label>WhatsApp *</label><input placeholder="(00) 00000-0000" /></div>
+                <div class="field"><label>Telefone secundario</label><input placeholder="(00) 00000-0000" /></div>
+                <div class="field"><label>E-mail</label><input placeholder="paciente@email.com" /></div>
+                <div class="field"><label>Preferencia de contato</label><select><option>WhatsApp</option><option>Ligacao</option><option>E-mail</option></select></div>
+                <div class="field"><label>Contato de emergencia</label><input placeholder="Nome do contato" /></div>
+                <div class="field"><label>Telefone emergencia</label><input placeholder="(00) 00000-0000" /></div>
+              </div>
+
+              <h3>Endereco</h3>
+              <div class="grid">
+                <div class="field"><label>CEP</label><input placeholder="00000-000" /></div>
+                <div class="field"><label>Endereco</label><input placeholder="Rua/Avenida" /></div>
+                <div class="field"><label>Numero</label><input placeholder="Numero" /></div>
+                <div class="field"><label>Complemento</label><input placeholder="Apartamento, bloco, sala" /></div>
+                <div class="field"><label>Bairro</label><input placeholder="Bairro" /></div>
+                <div class="field"><label>Cidade/UF</label><input placeholder="Sao Paulo/SP" /></div>
+              </div>
+
+              <h3>Responsavel e convenio</h3>
+              <div class="grid">
+                <div class="field"><label>Responsavel legal</label><input placeholder="Obrigatorio para menor de idade" /></div>
+                <div class="field"><label>CPF do responsavel</label><input placeholder="000.000.000-00" /></div>
+                <div class="field"><label>Telefone do responsavel</label><input placeholder="(00) 00000-0000" /></div>
+                <div class="field"><label>Tipo de atendimento</label><select><option>Particular</option><option>Convenio</option></select></div>
+                <div class="field"><label>Nome do convenio</label><input placeholder="Nome do convenio" /></div>
+                <div class="field"><label>Numero da carteirinha</label><input placeholder="Carteirinha" /></div>
+              </div>
+
+              <h3>Saude e anamnese rapida</h3>
+              <div class="grid two">
+                <div class="field"><label>Alergias</label><textarea placeholder="Medicamentos, latex, alimentos, anestesicos"></textarea></div>
+                <div class="field"><label>Medicamentos em uso</label><textarea placeholder="Liste medicamentos e dosagens"></textarea></div>
+                <div class="field"><label>Condicoes de saude</label><textarea placeholder="Hipertensao, diabetes, gravidez, cardiopatias, anticoagulante"></textarea></div>
+                <div class="field"><label>Observacoes administrativas</label><textarea placeholder="Preferencia de horario, origem, observacoes da recepcao"></textarea></div>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn primary" type="button">Salvar paciente</button>
+                <button class="btn" type="button">Salvar e agendar consulta</button>
+                <a class="btn" href="preview-pacientes.html">Cancelar</a>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

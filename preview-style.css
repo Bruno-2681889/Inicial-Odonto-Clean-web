@@ -1,0 +1,66 @@
+:root {
+  --bg: #e1d2f4;
+  --surface: #fff;
+  --line: #e8e3ef;
+  --ink: #2a2533;
+  --muted: #7c7488;
+  --primary: #6534a5;
+  --primary-dark: #4c2585;
+  --lime: #b9f524;
+  --shadow: 0 14px 34px rgba(54, 37, 77, 0.06);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+.shell { min-height: 100vh; display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+.sidebar { background: #fff; border-right: 1px solid var(--line); padding: 14px 10px; position: sticky; top: 0; height: 100vh; }
+.brand { display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 10px; font-weight: 800; color: var(--primary-dark); }
+.brand small { display: block; margin-top: 2px; font-size: 11px; line-height: 1.2; font-weight: 600; }
+.mark { width: 32px; height: 32px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; color: #39235c; }
+small { color: var(--muted); }
+.nav { display: grid; gap: 4px; margin-top: 22px; }
+.nav a { min-height: 38px; display: flex; align-items: center; gap: 10px; border-radius: 8px; padding: 0 12px; color: var(--primary-dark); text-decoration: none; font-size: 14px; font-weight: 700; }
+.nav a.active, .nav a:hover { background: #e2d5f5; color: var(--primary); }
+.badge { margin-left: auto; border-radius: 999px; background: #bbf7d0; color: #11653f; padding: 3px 8px; font-size: 11px; }
+.topbar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 10px 28px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+.topbar h1 { margin: 0; font-size: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--primary); border-radius: 8px; background: #fff; color: var(--primary); min-height: 38px; padding: 0 13px; font-weight: 800; text-decoration: none; cursor: pointer; }
+.btn.primary { background: var(--primary); color: #fff; }
+.content { padding: 34px 28px 28px; display: grid; gap: 24px; }
+.page-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.page-title h2 { margin: 0; font-size: 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+.panel { padding: 20px; }
+.grid, .mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mini-card { border: 1px solid var(--line); border-radius: 8px; padding: 16px; background: #fff; }
+.mini-card strong { display: block; margin-bottom: 8px; color: var(--primary-dark); }
+.metric { color: var(--primary-dark); font-size: 28px; font-weight: 900; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 13px 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
+th { background: #f2eff6; color: #5e566c; font-size: 12px; }
+label { color: var(--muted); font-size: 13px; font-weight: 700; }
+input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; min-height: 38px; padding: 8px 12px; color: var(--ink); background: #fff; }
+textarea { min-height: 80px; resize: vertical; }
+.field { display: grid; gap: 6px; }
+.status { display: inline-flex; border-radius: 999px; padding: 5px 9px; font-size: 12px; font-weight: 800; }
+.ok { background: #dcfae6; color: #166534; }
+.warn { background: #fff1d6; color: #92400e; }
+.info { background: #eee7fa; color: var(--primary); }
+.board { display: grid; grid-template-columns: repeat(8, minmax(34px, 1fr)); gap: 8px; }
+.tooth { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 8px; display: grid; place-items: center; color: var(--primary); font-weight: 800; background: #fff; }
+.tooth.done { background: #eee7fa; border-color: #cdbde8; }
+.scroll-box { max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.scroll-box table th { position: sticky; top: 0; z-index: 1; }
+.settings-list { display: grid; gap: 14px; }
+.patient-detail { display: none; }
+.patient-detail:target { display: block; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { height: auto; }
+  .nav { display: flex; overflow-x: auto; }
+  .nav a { flex: 0 0 auto; }
+  .grid, .grid.two, .mini-grid { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; }
+}

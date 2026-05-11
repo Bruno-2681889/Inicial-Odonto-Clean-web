@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Odonto Clean - Pacientes</title>
+    <link rel="stylesheet" href="preview-style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">O</div>
+          <div>Odonto Clean<br /><small>Dra. Jessica Karoline<br />CRO 00000</small></div>
+        </div>
+        <nav class="nav">
+          <a href="preview-inicio.html">Inicio</a>
+          <a href="preview-agenda.html">Agenda</a>
+          <a class="active" href="preview-pacientes.html">Pacientes</a>
+          <a href="preview-comunicacao.html">Comunicacao</a>
+          <a href="preview-documentos.html">Documentos</a>
+          <a href="preview-estoque.html">Estoque</a>
+          <a href="preview-financeiro.html">Gestao financeira</a>
+          <a href="preview-pagamentos.html">Pagamentos</a>
+          <a href="preview-prontuario.html">Prontuario</a>
+          <a href="preview-relatorios.html">Relatorios</a>
+          <a href="preview-configuracoes.html">Configuracoes</a>
+        </nav>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div><h1>Pacientes</h1></div>
+          <a class="btn primary" href="preview-cadastrar-paciente.html">Cadastrar paciente</a>
+        </header>
+
+        <div class="content">
+          <section class="card panel">
+            <div class="page-title">
+              <h2>Pacientes cadastrados</h2>
+              <a class="btn primary" href="preview-cadastrar-paciente.html">Cadastrar paciente</a>
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label>Buscar paciente por nome</label>
+              <input placeholder="Digite o nome do paciente" />
+            </div>
+            <div class="scroll-box">
+              <table>
+                <thead>
+                  <tr><th>Paciente</th><th>Telefone</th><th>E-mail</th><th>Alerta</th><th>Detalhes</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Bruno Lopes</td><td>(11) 11111-1111</td><td>Nao informado</td><td><span class="status warn">Alergia</span></td><td><a class="btn" href="#paciente-bruno">Mais detalhes</a></td></tr>
+                  <tr><td>Marina Lopes</td><td>(11) 98842-1102</td><td>marina.lopes@email.com</td><td><span class="status warn">Alergia</span></td><td><a class="btn" href="#paciente-marina">Mais detalhes</a></td></tr>
+                  <tr><td>Rafael Nunes</td><td>(21) 97771-9033</td><td>rafael.nunes@email.com</td><td><span class="status warn">Hipertensao</span></td><td><a class="btn" href="#paciente-rafael">Mais detalhes</a></td></tr>
+                  <tr><td>Clara Ribeiro</td><td>(31) 99148-2210</td><td>clara.ribeiro@email.com</td><td><span class="status ok">Sem alertas</span></td><td><a class="btn" href="#paciente-clara">Mais detalhes</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="patient-detail" id="paciente-bruno" style="scroll-margin-top:86px;">
+            <div class="page-title" style="margin-bottom:16px;">
+              <div style="display:flex;align-items:center;gap:16px;">
+                <div class="mark" style="background:#dbeafe;color:#1d4ed8;">B</div>
+                <div>
+                  <h2 style="margin:0;">Bruno Lopes</h2>
+                  <small>Paciente desde 08/05/2026</small>
+                </div>
+              </div>
+              <button class="btn primary">Gerar Receita/Atestado</button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start;">
+              <aside class="card panel">
+                <h3>FICHA CADASTRAL</h3>
+                <div class="settings-list">
+                  <div><small>WhatsApp</small><br /><strong>(11) 11111-1111</strong></div>
+                  <div><small>CPF</small><br /><strong>111111111111111</strong></div>
+                  <div><small>E-mail</small><br /><strong>Nao informado</strong></div>
+                  <div><small>Endereco</small><br /><em style="color:var(--muted);">Endereco nao cadastrado.</em></div>
+                  <div><small>Convenio</small><br /><strong>Particular</strong></div>
+                  <div><small>Alertas medicos</small><br /><span class="status warn">Alergia a penicilina</span></div>
+                </div>
+              </aside>
+
+              <section class="section-stack">
+                <div class="tabs">
+                  <button class="tab active">Evolucao Clinica</button>
+                  <button class="tab">Anamnese</button>
+                  <button class="tab">Arquivos</button>
+                  <button class="tab">Orcamentos</button>
+                </div>
+
+                <div class="card panel">
+                  <h3>Nova Evolucao (Consulta de Hoje)</h3>
+                  <textarea placeholder="Descreva o procedimento realizado..." style="min-height:86px;"></textarea>
+                  <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+                    <button class="btn primary">Salvar Evolucao</button>
+                  </div>
+                </div>
+
+                <div class="card panel">
+                  <h3>Historico de Evolucoes</h3>
+                  <table>
+                    <thead><tr><th>Data</th><th>Registro</th><th>Profissional</th></tr></thead>
+                    <tbody>
+                      <tr><td>08/05/2026</td><td>Avaliacao inicial e orientacoes de higiene.</td><td>Dra. Jessica</td></tr>
+                      <tr><td>06/05/2026</td><td>Profilaxia realizada sem intercorrencias.</td><td>Dra. Jessica</td></tr>
+                      <tr><td>29/04/2026</td><td>Paciente relatou sensibilidade no elemento 36.</td><td>Dra. Jessica</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="patient-detail" id="paciente-marina" style="scroll-margin-top:86px;">
+            <div class="page-title" style="margin:24px 0 16px;">
+              <div style="display:flex;align-items:center;gap:16px;">
+                <div class="mark" style="background:#fce7f3;color:#be185d;">M</div>
+                <div>
+                  <h2 style="margin:0;">Marina Lopes</h2>
+                  <small>Paciente desde 04/05/2026</small>
+                </div>
+              </div>
+              <button class="btn primary">Gerar Receita/Atestado</button>
+            </div>
+            <div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start;">
+              <aside class="card panel">
+                <h3>FICHA CADASTRAL</h3>
+                <div class="settings-list">
+                  <div><small>WhatsApp</small><br /><strong>(11) 98842-1102</strong></div>
+                  <div><small>CPF</small><br /><strong>22222222222</strong></div>
+                  <div><small>E-mail</small><br /><strong>marina.lopes@email.com</strong></div>
+                  <div><small>Endereco</small><br /><strong>Rua das Flores, 120 - Sao Paulo/SP</strong></div>
+                  <div><small>Convenio</small><br /><strong>Particular</strong></div>
+                  <div><small>Alertas medicos</small><br /><span class="status warn">Alergia a penicilina</span></div>
+                </div>
+              </aside>
+              <section class="section-stack">
+                <div class="tabs"><button class="tab active">Evolucao Clinica</button><button class="tab">Anamnese</button><button class="tab">Arquivos</button><button class="tab">Orcamentos</button></div>
+                <div class="card panel"><h3>Nova Evolucao (Consulta de Hoje)</h3><textarea placeholder="Descreva o procedimento realizado..." style="min-height:86px;"></textarea><div style="display:flex;justify-content:flex-end;margin-top:14px;"><button class="btn primary">Salvar Evolucao</button></div></div>
+                <div class="card panel"><h3>Historico de Evolucoes</h3><table><thead><tr><th>Data</th><th>Registro</th><th>Profissional</th></tr></thead><tbody><tr><td>04/05/2026</td><td>Profilaxia e orientacoes de higiene.</td><td>Dra. Jessica</td></tr><tr><td>18/04/2026</td><td>Avaliacao inicial sem intercorrencias.</td><td>Dra. Jessica</td></tr></tbody></table></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="patient-detail" id="paciente-rafael" style="scroll-margin-top:86px;">
+            <div class="page-title" style="margin:24px 0 16px;">
+              <div style="display:flex;align-items:center;gap:16px;">
+                <div class="mark" style="background:#dcfce7;color:#15803d;">R</div>
+                <div>
+                  <h2 style="margin:0;">Rafael Nunes</h2>
+                  <small>Paciente desde 29/04/2026</small>
+                </div>
+              </div>
+              <button class="btn primary">Gerar Receita/Atestado</button>
+            </div>
+            <div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start;">
+              <aside class="card panel">
+                <h3>FICHA CADASTRAL</h3>
+                <div class="settings-list">
+                  <div><small>WhatsApp</small><br /><strong>(21) 97771-9033</strong></div>
+                  <div><small>CPF</small><br /><strong>33333333333</strong></div>
+                  <div><small>E-mail</small><br /><strong>rafael.nunes@email.com</strong></div>
+                  <div><small>Endereco</small><br /><strong>Av. Central, 455 - Rio de Janeiro/RJ</strong></div>
+                  <div><small>Convenio</small><br /><strong>OdontoPrev</strong></div>
+                  <div><small>Alertas medicos</small><br /><span class="status warn">Hipertensao controlada</span></div>
+                </div>
+              </aside>
+              <section class="section-stack">
+                <div class="tabs"><button class="tab active">Evolucao Clinica</button><button class="tab">Anamnese</button><button class="tab">Arquivos</button><button class="tab">Orcamentos</button></div>
+                <div class="card panel"><h3>Nova Evolucao (Consulta de Hoje)</h3><textarea placeholder="Descreva o procedimento realizado..." style="min-height:86px;"></textarea><div style="display:flex;justify-content:flex-end;margin-top:14px;"><button class="btn primary">Salvar Evolucao</button></div></div>
+                <div class="card panel"><h3>Historico de Evolucoes</h3><table><thead><tr><th>Data</th><th>Registro</th><th>Profissional</th></tr></thead><tbody><tr><td>29/04/2026</td><td>Sessao 2 de tratamento endodontico.</td><td>Dra. Jessica</td></tr><tr><td>20/04/2026</td><td>Paciente relatou sensibilidade ao frio no elemento 36.</td><td>Dra. Jessica</td></tr></tbody></table></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="patient-detail" id="paciente-clara" style="scroll-margin-top:86px;">
+            <div class="page-title" style="margin:24px 0 16px;">
+              <div style="display:flex;align-items:center;gap:16px;">
+                <div class="mark" style="background:#ede9fe;color:#6d28d9;">C</div>
+                <div>
+                  <h2 style="margin:0;">Clara Ribeiro</h2>
+                  <small>Paciente desde 22/04/2026</small>
+                </div>
+              </div>
+              <button class="btn primary">Gerar Receita/Atestado</button>
+            </div>
+            <div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start;">
+              <aside class="card panel">
+                <h3>FICHA CADASTRAL</h3>
+                <div class="settings-list">
+                  <div><small>WhatsApp</small><br /><strong>(31) 99148-2210</strong></div>
+                  <div><small>CPF</small><br /><strong>44444444444</strong></div>
+                  <div><small>E-mail</small><br /><strong>clara.ribeiro@email.com</strong></div>
+                  <div><small>Endereco</small><br /><strong>Rua Minas, 80 - Belo Horizonte/MG</strong></div>
+                  <div><small>Convenio</small><br /><strong>Particular</strong></div>
+                  <div><small>Alertas medicos</small><br /><span class="status ok">Sem alertas</span></div>
+                </div>
+              </aside>
+              <section class="section-stack">
+                <div class="tabs"><button class="tab active">Evolucao Clinica</button><button class="tab">Anamnese</button><button class="tab">Arquivos</button><button class="tab">Orcamentos</button></div>
+                <div class="card panel"><h3>Nova Evolucao (Consulta de Hoje)</h3><textarea placeholder="Descreva o procedimento realizado..." style="min-height:86px;"></textarea><div style="display:flex;justify-content:flex-end;margin-top:14px;"><button class="btn primary">Salvar Evolucao</button></div></div>
+                <div class="card panel"><h3>Historico de Evolucoes</h3><table><thead><tr><th>Data</th><th>Registro</th><th>Profissional</th></tr></thead><tbody><tr><td>22/04/2026</td><td>Plano restaurador aprovado.</td><td>Dra. Jessica</td></tr><tr><td>12/04/2026</td><td>Avaliacao de coroa provisoria.</td><td>Dra. Jessica</td></tr></tbody></table></div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script>
+      const tabContent = {
+        "Anamnese": `
+          <div class="card panel tab-preview">
+            <h3>Anamnese</h3>
+            <div class="grid two">
+              <div class="field"><label>Queixa principal</label><textarea placeholder="Descreva a queixa principal do paciente"></textarea></div>
+              <div class="field"><label>Historico medico</label><textarea placeholder="Doencas, cirurgias, medicamentos em uso"></textarea></div>
+              <div class="field"><label>Alergias</label><textarea placeholder="Medicamentos, alimentos, latex, anestesicos"></textarea></div>
+              <div class="field"><label>Observacoes odontologicas</label><textarea placeholder="Sensibilidade, dor, habitos, tratamentos anteriores"></textarea></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:14px;"><button class="btn primary" type="button">Salvar Anamnese</button></div>
+          </div>
+        `,
+        "Arquivos": `
+          <div class="card panel tab-preview">
+            <h3>Arquivos</h3>
+            <div class="mini-grid">
+              <div class="mini-card"><strong>Radiografia panoramica</strong><small>panoramica-bruno.pdf</small><p><button class="btn" type="button">Visualizar</button></p></div>
+              <div class="mini-card"><strong>Foto intraoral</strong><small>foto-inicial.jpg</small><p><button class="btn" type="button">Visualizar</button></p></div>
+              <div class="mini-card"><strong>Novo arquivo</strong><input type="file" /><p><button class="btn primary" type="button">Enviar arquivo</button></p></div>
+            </div>
+          </div>
+        `,
+        "Orcamentos": `
+          <div class="card panel tab-preview">
+            <div class="page-title"><h3>Orcamentos</h3><button class="btn primary" type="button">Novo orcamento</button></div>
+            <table>
+              <thead><tr><th>Tratamento</th><th>Valor</th><th>Status</th><th>Acoes</th></tr></thead>
+              <tbody>
+                <tr><td>Profilaxia + avaliacao</td><td>R$ 280,00</td><td><span class="status ok">Aprovado</span></td><td><button class="btn" type="button">Abrir</button></td></tr>
+                <tr><td>Restauracao elemento 36</td><td>R$ 420,00</td><td><span class="status info">Enviado</span></td><td><button class="btn" type="button">Abrir</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      };
+
+      document.querySelectorAll(".patient-detail").forEach((detail) => {
+        const tabs = detail.querySelectorAll(".tabs .tab");
+        const stack = detail.querySelector(".section-stack");
+        const clinicalCards = Array.from(stack.querySelectorAll(":scope > .card"));
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            tabs.forEach((item) => item.classList.remove("active"));
+            tab.classList.add("active");
+
+            const label = tab.textContent.trim();
+            const oldPreview = stack.querySelector(".tab-preview");
+            if (oldPreview) oldPreview.remove();
+
+            if (label === "Evolucao Clinica") {
+              clinicalCards.forEach((card) => (card.style.display = ""));
+              return;
+            }
+
+            clinicalCards.forEach((card) => (card.style.display = "none"));
+            stack.insertAdjacentHTML("beforeend", tabContent[label] || "");
+          });
+        });
+      });
+
+      document.querySelectorAll("button").forEach((button) => {
+        if (button.textContent.trim() !== "Salvar Evolucao") return;
+
+        button.addEventListener("click", () => {
+          const detail = button.closest(".patient-detail");
+          const textarea = detail.querySelector("textarea");
+          const text = textarea.value.trim();
+
+          if (!text) {
+            alert("Descreva a evolucao antes de salvar.");
+            return;
+          }
+
+          const tbody = detail.querySelector("table tbody");
+          const row = document.createElement("tr");
+          row.innerHTML = `<td>08/05/2026</td><td>${text}</td><td>Dra. Jessica</td>`;
+          tbody.prepend(row);
+          textarea.value = "";
+          alert("Evolucao salva no historico do paciente.");
+        });
+      });
+    </script>
+  </body>
+</html>
