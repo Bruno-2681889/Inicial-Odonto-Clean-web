@@ -8,6 +8,7 @@ export async function GET(request: Request) {
   if (!session?.user?.clinicId) {
     return NextResponse.json({ message: "Nao autenticado" }, { status: 401 });
   }
+  const user = session.user;
 
   const { searchParams } = new URL(request.url);
   const date = searchParams.get("date");
@@ -21,7 +22,7 @@ export async function GET(request: Request) {
       const startsAt = new Date(appointment.startsAt);
 
       return (
-        appointment.clinicId === session.user.clinicId &&
+        appointment.clinicId === user.clinicId &&
         startsAt >= start &&
         startsAt < end
       );
@@ -41,6 +42,7 @@ export async function POST(request: Request) {
   if (!session?.user?.clinicId) {
     return NextResponse.json({ message: "Nao autenticado" }, { status: 401 });
   }
+  const user = session.user;
 
   const body = await request.json();
 
@@ -52,7 +54,7 @@ export async function POST(request: Request) {
     const timestamp = now();
     const createdAppointment = {
       id: createId(),
-      clinicId: session.user.clinicId,
+      clinicId: user.clinicId,
       patientId: body.patientId,
       dentistId: body.dentistId,
       startsAt: body.startsAt,

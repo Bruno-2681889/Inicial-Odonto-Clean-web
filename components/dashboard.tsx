@@ -10,15 +10,16 @@ import {
   Zap
 } from "lucide-react";
 import Link from "next/link";
+import { ActionButton, StatusTabs } from "@/components/interactive-actions";
 import { appointments, clinicalTimeline, patients } from "@/lib/sample-data";
 
 const shortcuts = [
-  { label: "Agendar", helper: "Nova consulta", icon: CalendarDays },
-  { label: "Administrar paciente", helper: "Cadastro e historico", icon: Users },
-  { label: "Financiamento Capim", helper: "Planos e parcelas", icon: WalletCards },
-  { label: "Maquininha Capim", helper: "Pagamentos", icon: CreditCard },
-  { label: "Assistente com I.A.", helper: "Novo", icon: Zap },
-  { label: "Link de agendamento", helper: "Compartilhar", icon: Link2 }
+  { label: "Agendar", helper: "Nova consulta", icon: CalendarDays, href: "/agenda/nova-consulta" },
+  { label: "Administrar paciente", helper: "Cadastro e historico", icon: Users, href: "/pacientes" },
+  { label: "Financiamento Capim", helper: "Planos e parcelas", icon: WalletCards, href: "/pagamentos" },
+  { label: "Maquininha Capim", helper: "Pagamentos", icon: CreditCard, href: "/financeiro" },
+  { label: "Assistente com I.A.", helper: "Novo", icon: Zap, href: "/comunicacao" },
+  { label: "Link de agendamento", helper: "Compartilhar", icon: Link2, href: "/pagamentos" }
 ];
 
 export function Dashboard() {
@@ -31,13 +32,13 @@ export function Dashboard() {
               const Icon = shortcut.icon;
 
               return (
-                <article className="card quick-card" key={shortcut.label}>
+                <Link className="card quick-card" href={shortcut.href} key={shortcut.label}>
                   <Icon size={24} aria-hidden="true" />
                   <div>
                     <div>{shortcut.label}</div>
                     <small>{shortcut.helper}</small>
                   </div>
-                </article>
+                </Link>
               );
             })}
           </section>
@@ -76,25 +77,21 @@ export function Dashboard() {
                 <small>Ultima atualizacao as 11:53</small>
               </div>
               <div className="topbar-actions">
-                <button className="btn icon" type="button" aria-label="Atualizar">
+                <ActionButton className="btn icon" action="refresh" ariaLabel="Atualizar">
                   <RefreshCw size={16} aria-hidden="true" />
-                </button>
+                </ActionButton>
                 <select aria-label="Selecionar profissional">
                   <option>Selecione</option>
                   <option>Dra. Beatriz</option>
                   <option>Dr. Caio</option>
                 </select>
-                <button className="btn icon" type="button" aria-label="Abrir agenda">
+                <ActionButton className="btn icon" action="agenda" navigateTo="/agenda" ariaLabel="Abrir agenda">
                   <ExternalLink size={16} aria-hidden="true" />
-                </button>
+                </ActionButton>
               </div>
             </div>
 
-            <div className="tabs" role="tablist" aria-label="Status da agenda">
-              <button className="tab" type="button">Pendente confirmacao</button>
-              <button className="tab active" type="button">Confirmadas</button>
-              <button className="tab" type="button">Canceladas</button>
-            </div>
+            <StatusTabs labels={["Pendente confirmacao", "Confirmadas", "Canceladas"]} initial={1} />
 
             <table className="table">
               <thead>
@@ -118,9 +115,7 @@ export function Dashboard() {
                       </select>
                     </td>
                     <td>
-                      <button className="btn" type="button">
-                        Ficha clinica
-                      </button>
+                      <ActionButton action="clinical" navigateTo="/prontuario">Ficha clinica</ActionButton>
                     </td>
                   </tr>
                 ))}
@@ -169,7 +164,7 @@ export function Dashboard() {
               <small>Novidades OdontoCloud</small>
               <h3>Migracao de dados gratuita!</h3>
             </div>
-            <button className="btn" type="button">Saiba mais</button>
+            <ActionButton action="learn">Saiba mais</ActionButton>
           </section>
 
           <section className="card finance-card" id="financeiro">
@@ -183,9 +178,9 @@ export function Dashboard() {
                 <p>Adicione contas e acompanhe os recebimentos da clinica.</p>
               </div>
             </div>
-            <button className="btn" type="button" style={{ marginTop: 16 }}>
+            <ActionButton className="btn" action="financial-entry" navigateTo="/financeiro">
               Adicionar lancamento
-            </button>
+            </ActionButton>
           </section>
 
           <section className="card panel" id="prontuario">

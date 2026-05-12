@@ -11,9 +11,10 @@ export async function GET() {
   if (!session?.user?.clinicId) {
     return new Response("Nao autenticado", { status: 401 });
   }
+  const user = session.user;
 
   const db = await readDb();
-  const patients = db.patients.filter((patient) => patient.clinicId === session.user.clinicId);
+  const patients = db.patients.filter((patient) => patient.clinicId === user.clinicId);
   const header = [
     "Nome",
     "Nascimento",

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { signOut } from "@/auth";
+import { ActionButton } from "@/components/interactive-actions";
 
 const navItems = [
   { label: "Inicio", icon: Home, href: "/" },
@@ -73,10 +74,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="topbar-actions">
-            <button className="btn primary" type="button">
+            <ActionButton className="btn primary" action="specialist">
               <Bell size={17} aria-hidden="true" />
               Chamar especialista
-            </button>
+            </ActionButton>
             <form action={logOut}>
               <button className="btn icon" type="submit" aria-label="Sair">
                 <LogOut size={17} aria-hidden="true" />

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ActionButton, PatientTabs, StatusTabs } from "@/components/interactive-actions";
 import { appointments, clinicalTimeline, patients } from "@/lib/sample-data";
 
 export function PageFrame({
@@ -31,11 +32,7 @@ export function AgendaPageContent() {
       action={<Link className="btn primary" href="/agenda/nova-consulta">Nova consulta</Link>}
     >
       <section className="card panel">
-        <div className="tabs">
-          <button className="tab" type="button">Pendente confirmacao</button>
-          <button className="tab active" type="button">Confirmadas</button>
-          <button className="tab" type="button">Canceladas</button>
-        </div>
+        <StatusTabs labels={["Pendente confirmacao", "Confirmadas", "Canceladas"]} initial={1} />
         <table className="table">
           <thead>
             <tr>
@@ -189,8 +186,8 @@ export function NovaConsultaPageContent() {
           </div>
 
           <div className="topbar-actions">
-            <button className="btn primary" type="button">Salvar consulta</button>
-            <button className="btn" type="button">Salvar e criar outra</button>
+            <ActionButton className="btn primary" action="appointment-save" navigateTo="/agenda">Salvar consulta</ActionButton>
+            <ActionButton action="appointment-clear">Salvar e criar outra</ActionButton>
             <Link className="btn" href="/pacientes/cadastrar">Cadastro rapido de paciente</Link>
             <Link className="btn" href="/prontuario">Abrir ficha clinica</Link>
           </div>
@@ -211,7 +208,7 @@ export function PacientesPageContent() {
             <small>Paciente desde 08/05/2026</small>
           </div>
         </div>
-        <button className="btn primary" type="button">Gerar Receita/Atestado</button>
+        <ActionButton className="btn primary" action="document">Gerar Receita/Atestado</ActionButton>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "240px minmax(0, 1fr)", gap: 24, alignItems: "start" }}>
@@ -228,29 +225,7 @@ export function PacientesPageContent() {
         </aside>
 
         <section className="section-stack">
-          <div className="tabs">
-            <button className="tab active" type="button">Evolucao Clinica</button>
-            <button className="tab" type="button">Anamnese</button>
-            <button className="tab" type="button">Arquivos</button>
-            <button className="tab" type="button">Orcamentos</button>
-          </div>
-          <div className="card panel">
-            <h2>Nova Evolucao (Consulta de Hoje)</h2>
-            <textarea placeholder="Descreva o procedimento realizado..." style={{ minHeight: 86, width: "100%" }} />
-            <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 14 }}>
-              <button className="btn primary" type="button">Salvar Evolucao</button>
-            </div>
-          </div>
-          <div className="card panel">
-            <h2>Historico de Evolucoes</h2>
-            <table className="table">
-              <thead><tr><th>Data</th><th>Registro</th><th>Profissional</th></tr></thead>
-              <tbody>
-                <tr><td>08/05/2026</td><td>Avaliacao inicial e orientacoes de higiene.</td><td>Dra. Jessica</td></tr>
-                <tr><td>06/05/2026</td><td>Profilaxia realizada sem intercorrencias.</td><td>Dra. Jessica</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <PatientTabs />
           <div className="card panel">
             <div className="panel-header"><h2>Pacientes cadastrados</h2><small>Lista com rolagem</small></div>
             <div className="field" style={{ marginBottom: 12 }}><label>Buscar paciente por nome</label><input placeholder="Digite o nome do paciente" /></div>
@@ -316,8 +291,8 @@ export function CadastrarPacientePageContent() {
           <div className="field"><label>Observacoes administrativas</label><textarea placeholder="Preferencia de horario, origem, observacoes da recepcao" /></div>
         </div>
         <div className="topbar-actions">
-          <button className="btn primary" type="button">Salvar paciente</button>
-          <button className="btn" type="button">Salvar e agendar consulta</button>
+          <ActionButton className="btn primary" action="patient-save" navigateTo="/pacientes">Salvar paciente</ActionButton>
+          <ActionButton action="patient-schedule" navigateTo="/agenda/nova-consulta">Salvar e agendar consulta</ActionButton>
         </div>
       </section>
     </PageFrame>
@@ -326,11 +301,11 @@ export function CadastrarPacientePageContent() {
 
 export function ComunicacaoPageContent() {
   return (
-    <PageFrame title="Comunicacao" action={<button className="btn primary" type="button">Nova mensagem</button>}>
+    <PageFrame title="Comunicacao" action={<ActionButton className="btn primary" action="message">Nova mensagem</ActionButton>}>
       <section className="mini-grid">
-        <div className="mini-card"><strong>Lembretes de consulta</strong><span className="status ok">12 enviados hoje</span><p>Confirmacao automatica por WhatsApp.</p></div>
-        <div className="mini-card"><strong>Pacientes sem retorno</strong><span className="status warn">8 pendentes</span><p>Lista para reativacao.</p></div>
-        <div className="mini-card"><strong>Campanha preventiva</strong><span className="status info">Rascunho</span><p>Check-up semestral e limpeza.</p></div>
+        <div className="mini-card"><strong>Lembretes de consulta</strong><span className="status ok">12 enviados hoje</span><p>Confirmacao automatica por WhatsApp.</p><ActionButton action="message">Enviar lembrete</ActionButton></div>
+        <div className="mini-card"><strong>Pacientes sem retorno</strong><span className="status warn">8 pendentes</span><p>Lista para reativacao.</p><ActionButton action="message">Reativar pacientes</ActionButton></div>
+        <div className="mini-card"><strong>Campanha preventiva</strong><span className="status info">Rascunho</span><p>Check-up semestral e limpeza.</p><ActionButton action="message">Editar campanha</ActionButton></div>
       </section>
     </PageFrame>
   );
@@ -338,11 +313,11 @@ export function ComunicacaoPageContent() {
 
 export function DocumentosPageContent() {
   return (
-    <PageFrame title="Documentos" action={<button className="btn primary" type="button">Novo documento</button>}>
+    <PageFrame title="Documentos" action={<ActionButton className="btn primary" action="document">Novo documento</ActionButton>}>
       <section className="mini-grid">
-        <div className="mini-card"><strong>Termo de consentimento</strong><small>Modelo para procedimentos cirurgicos.</small></div>
-        <div className="mini-card"><strong>Receita odontologica</strong><small>Prescricao e orientacoes.</small></div>
-        <div className="mini-card"><strong>Atestado</strong><small>Documento simples para ausencia.</small></div>
+        <div className="mini-card"><strong>Termo de consentimento</strong><small>Modelo para procedimentos cirurgicos.</small><p><ActionButton action="document">Usar modelo</ActionButton></p></div>
+        <div className="mini-card"><strong>Receita odontologica</strong><small>Prescricao e orientacoes.</small><p><ActionButton action="document">Criar receita</ActionButton></p></div>
+        <div className="mini-card"><strong>Atestado</strong><small>Documento simples para ausencia.</small><p><ActionButton action="document">Criar atestado</ActionButton></p></div>
       </section>
     </PageFrame>
   );
@@ -350,7 +325,7 @@ export function DocumentosPageContent() {
 
 export function EstoquePageContent() {
   return (
-    <PageFrame title="Estoque" action={<button className="btn primary" type="button">Adicionar item</button>}>
+    <PageFrame title="Estoque" action={<ActionButton className="btn primary" action="stock">Adicionar item</ActionButton>}>
       <section className="card panel">
         <table className="table">
           <thead><tr><th>Material</th><th>Categoria</th><th>Quantidade</th><th>Status</th></tr></thead>
@@ -367,11 +342,21 @@ export function EstoquePageContent() {
 
 export function FinanceiroPageContent() {
   return (
-    <PageFrame title="Gestao financeira" action={<button className="btn primary" type="button">Novo lancamento</button>}>
+    <PageFrame title="Gestao financeira" action={<ActionButton className="btn primary" action="financial-entry">Novo lancamento</ActionButton>}>
       <section className="mini-grid">
         <div className="mini-card"><strong>Recebido no mes</strong><div className="metric-value">R$ 78,4 mil</div></div>
         <div className="mini-card"><strong>A receber</strong><div className="metric-value">R$ 21,8 mil</div></div>
         <div className="mini-card"><strong>Inadimplencia</strong><div className="metric-value">R$ 4,2 mil</div></div>
+      </section>
+      <section className="card panel">
+        <table className="table">
+          <thead><tr><th>Paciente</th><th>Vencimento</th><th>Valor</th><th>Status</th><th>Acoes</th></tr></thead>
+          <tbody>
+            <tr><td>Clara Ribeiro</td><td>10/05/2026</td><td>R$ 850,00</td><td><span className="status info">Pendente</span></td><td><ActionButton action="financial-entry">Editar</ActionButton></td></tr>
+            <tr><td>Rafael Nunes</td><td>02/05/2026</td><td>R$ 600,00</td><td><span className="status warn">Atrasado</span></td><td><ActionButton action="payment-link">Cobrar</ActionButton></td></tr>
+            <tr><td>Marina Lopes</td><td>06/05/2026</td><td>R$ 280,00</td><td><span className="status ok">Pago</span></td><td><ActionButton action="financial-entry">Recibo</ActionButton></td></tr>
+          </tbody>
+        </table>
       </section>
     </PageFrame>
   );
@@ -379,11 +364,11 @@ export function FinanceiroPageContent() {
 
 export function PagamentosPageContent() {
   return (
-    <PageFrame title="Solucoes de pagamento" action={<button className="btn primary" type="button">Gerar link</button>}>
+    <PageFrame title="Solucoes de pagamento" action={<ActionButton className="btn primary" action="payment-link">Gerar link</ActionButton>}>
       <section className="mini-grid">
-        <div className="mini-card"><strong>Link de pagamento</strong><p>Envie cobrancas por WhatsApp ou e-mail.</p><button className="btn">Criar link</button></div>
-        <div className="mini-card"><strong>Parcelamento</strong><p>Simule plano de tratamento em parcelas.</p><button className="btn">Simular</button></div>
-        <div className="mini-card"><strong>Maquininha</strong><p>Acompanhe pagamentos presenciais.</p><button className="btn">Ver vendas</button></div>
+        <div className="mini-card"><strong>Link de pagamento</strong><p>Envie cobrancas por WhatsApp ou e-mail.</p><ActionButton action="payment-link">Criar link</ActionButton></div>
+        <div className="mini-card"><strong>Parcelamento</strong><p>Simule plano de tratamento em parcelas.</p><ActionButton action="payment-plan">Simular</ActionButton></div>
+        <div className="mini-card"><strong>Maquininha</strong><p>Acompanhe pagamentos presenciais.</p><ActionButton action="financial-entry" navigateTo="/financeiro">Ver vendas</ActionButton></div>
       </section>
     </PageFrame>
   );
@@ -392,7 +377,7 @@ export function PagamentosPageContent() {
 export function ProntuarioPageContent() {
   const teeth = ["18","17","16","15","14","13","12","11","21","22","23","24","25","26","27","28","48","47","46","45","44","43","42","41","31","32","33","34","35","36","37","38"];
   return (
-    <PageFrame title="Prontuario e odontograma" action={<button className="btn primary" type="button">Nova evolucao</button>}>
+    <PageFrame title="Prontuario e odontograma" action={<ActionButton className="btn primary" action="evolution">Nova evolucao</ActionButton>}>
       <section className="form-grid two">
         <div className="card panel">
           <h2>Evolucoes clinicas</h2>
@@ -415,7 +400,7 @@ export function ProntuarioPageContent() {
 
 export function RelatoriosPageContent() {
   return (
-    <PageFrame title="Relatorios" action={<button className="btn primary" type="button">Exportar CSV</button>}>
+    <PageFrame title="Relatorios" action={<ActionButton className="btn primary" action="export">Exportar CSV</ActionButton>}>
       <section className="mini-grid">
         <div className="mini-card"><strong>Procedimentos mais feitos</strong><p>Profilaxia, restauracao, canal e ortodontia.</p></div>
         <div className="mini-card"><strong>Faltas e cancelamentos</strong><p>6 faltas nos ultimos 30 dias.</p></div>
@@ -427,11 +412,11 @@ export function RelatoriosPageContent() {
 
 export function ConfiguracoesPageContent() {
   return (
-    <PageFrame title="Configuracoes" action={<button className="btn primary" type="button">Salvar</button>}>
+    <PageFrame title="Configuracoes" action={<ActionButton className="btn primary" action="settings">Salvar</ActionButton>}>
       <section className="card panel section-stack">
-        <div className="mini-card"><strong>Nome da clinica</strong><small>Odonto Clean</small></div>
-        <div className="mini-card"><strong>Profissional</strong><small>Dra. Jessica Karoline - CRO 00000</small></div>
-        <div className="mini-card"><strong>Backup local</strong><small>Dados armazenados em data/db.txt</small></div>
+        <div className="mini-card"><strong>Nome da clinica</strong><small>Odonto Clean</small><p><ActionButton action="settings">Editar</ActionButton></p></div>
+        <div className="mini-card"><strong>Profissional</strong><small>Dra. Jessica Karoline - CRO 00000</small><p><ActionButton action="settings">Gerenciar</ActionButton></p></div>
+        <div className="mini-card"><strong>Backup local</strong><small>Dados armazenados em data/db.txt</small><p><ActionButton action="settings">Ver status</ActionButton></p></div>
       </section>
     </PageFrame>
   );

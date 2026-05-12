@@ -8,10 +8,11 @@ export async function GET() {
   if (!session?.user?.clinicId) {
     return NextResponse.json({ message: "Nao autenticado" }, { status: 401 });
   }
+  const user = session.user;
 
   const db = await readDb();
   const patients = db.patients
-    .filter((patient) => patient.clinicId === session.user.clinicId)
+    .filter((patient) => patient.clinicId === user.clinicId)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, 50);
 
@@ -24,6 +25,7 @@ export async function POST(request: Request) {
   if (!session?.user?.clinicId) {
     return NextResponse.json({ message: "Nao autenticado" }, { status: 401 });
   }
+  const user = session.user;
 
   const body = await request.json();
 
@@ -35,7 +37,7 @@ export async function POST(request: Request) {
     const timestamp = now();
     const createdPatient = {
       id: createId(),
-      clinicId: session.user.clinicId,
+      clinicId: user.clinicId,
       fullName: body.fullName,
       birthDate: body.birthDate || undefined,
       phone: body.phone,
